@@ -1,0 +1,6 @@
+benchmark
+tests
+*.exe
+*.o
+*.zip
+.DS_Store
