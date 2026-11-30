@@ -115,4 +115,20 @@ void quickSort(std::vector<T>& arr) {
     }
 }
 
+// ---------- Gnome Sort (voluntary) ----------
+
+// Walks forward while the order is right, otherwise swaps and steps back.
+template <typename T>
+void gnomeSort(std::vector<T>& arr) {
+    std::size_t pos = 1;
+    while (pos < arr.size()) {
+        if (pos == 0 || !(arr[pos] < arr[pos - 1])) {
+            ++pos;
+        } else {
+            std::swap(arr[pos], arr[pos - 1]);
+            --pos;
+        }
+    }
+}
+
 #endif
