@@ -66,6 +66,7 @@ int main() {
     testAlgorithm("Insertion Sort", insertionSort<int>, insertionSort<double>,
                   insertionSort<std::string>);
     testAlgorithm("Merge Sort", mergeSort<int>, mergeSort<double>, mergeSort<std::string>);
+    testAlgorithm("Quick Sort", quickSort<int>, quickSort<double>, quickSort<std::string>);
 
     if (failures > 0) {
         std::cout << '\n' << failures << " test(s) failed.\n";

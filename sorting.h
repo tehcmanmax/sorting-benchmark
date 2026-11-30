@@ -64,4 +64,55 @@ void mergeSort(std::vector<T>& arr) {
     mergeSortRange(arr, buffer, 0, arr.size());
 }
 
+// ---------- Quick Sort ----------
+
+// Hoare partition. The middle element is the pivot, so sorted and
+// reverse-sorted inputs are split evenly instead of hitting O(n^2).
+// Returns p such that everything in [low, p] <= everything in [p + 1, high].
+template <typename T>
+std::size_t partition(std::vector<T>& arr, std::size_t low, std::size_t high) {
+    const T pivot = arr[low + (high - low) / 2];
+    std::size_t i = low;
+    std::size_t j = high;
+
+    while (true) {
+        while (arr[i] < pivot) {
+            ++i;
+        }
+        while (pivot < arr[j]) {
+            --j;
+        }
+        if (i >= j) {
+            return j;
+        }
+        std::swap(arr[i], arr[j]);
+        ++i;
+        --j;
+    }
+}
+
+template <typename T>
+void quickSortRange(std::vector<T>& arr, std::size_t low, std::size_t high) {
+    while (low < high) {
+        const std::size_t p = partition(arr, low, high);
+
+        // recurse into the smaller part and loop over the larger one,
+        // so the recursion depth is at most O(log n)
+        if (p - low < high - (p + 1)) {
+            quickSortRange(arr, low, p);
+            low = p + 1;
+        } else {
+            quickSortRange(arr, p + 1, high);
+            high = p;
+        }
+    }
+}
+
+template <typename T>
+void quickSort(std::vector<T>& arr) {
+    if (arr.size() > 1) {
+        quickSortRange(arr, 0, arr.size() - 1);
+    }
+}
+
 #endif
